@@ -1,0 +1,51 @@
+import { useEffect } from 'react'
+import { LanguageProvider } from './context/LanguageContext'
+import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import About from './components/About'
+import Experience from './components/Experience'
+import Projects from './components/Projects'
+import Certificates from './components/Certificates'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
+import ScrollProgress from './components/ScrollProgress'
+
+function App() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+          }
+        })
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    )
+
+    const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right')
+    revealElements.forEach((el) => observer.observe(el))
+
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <LanguageProvider>
+      <div className="min-h-screen bg-cream-100 noise-overlay">
+        <ScrollProgress />
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Experience />
+          <Projects />
+          <Certificates />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
+  )
+}
+
+export default App
