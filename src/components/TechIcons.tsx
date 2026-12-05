@@ -41,91 +41,91 @@ export const TECH_REGISTRY: Record<string, TechMeta> = {
     id: 'css3',
     name: 'CSS3',
     Icon: SiCss,
-    color: '#1572B6',
+    color: '#38BDF8',
     category: 'frontend',
   },
   javascript: {
     id: 'javascript',
     name: 'JavaScript',
     Icon: SiJavascript,
-    color: '#EAB308',
+    color: '#FACC15',
     category: 'frontend',
   },
   typescript: {
     id: 'typescript',
     name: 'TypeScript',
     Icon: SiTypescript,
-    color: '#3178C6',
+    color: '#3B82F6',
     category: 'frontend',
   },
   react: {
     id: 'react',
     name: 'React',
     Icon: SiReact,
-    color: '#0EA5E9',
+    color: '#38BDF8',
     category: 'frontend',
   },
   tailwindcss: {
     id: 'tailwindcss',
     name: 'Tailwind CSS',
     Icon: SiTailwindcss,
-    color: '#06B6D4',
+    color: '#22D3EE',
     category: 'frontend',
   },
   flutter: {
     id: 'flutter',
     name: 'Flutter',
     Icon: SiFlutter,
-    color: '#02569B',
+    color: '#45D1FD',
     category: 'frontend',
   },
   dart: {
     id: 'dart',
     name: 'Dart',
     Icon: SiDart,
-    color: '#0175C2',
+    color: '#29B6F6',
     category: 'frontend',
   },
   php: {
     id: 'php',
     name: 'PHP',
     Icon: SiPhp,
-    color: '#777BB4',
+    color: '#9B9FE0',
     category: 'backend',
   },
   laravel: {
     id: 'laravel',
     name: 'Laravel',
     Icon: SiLaravel,
-    color: '#FF2D20',
+    color: '#FF4B3E',
     category: 'backend',
   },
   python: {
     id: 'python',
     name: 'Python',
     Icon: SiPython,
-    color: '#3776AB',
+    color: '#4B8BBE',
     category: 'backend',
   },
   mysql: {
     id: 'mysql',
     name: 'MySQL',
     Icon: SiMysql,
-    color: '#4479A1',
+    color: '#60A5FA',
     category: 'database',
   },
   postgresql: {
     id: 'postgresql',
     name: 'PostgreSQL',
     Icon: SiPostgresql,
-    color: '#4169E1',
+    color: '#60A5FA',
     category: 'database',
   },
   firebase: {
     id: 'firebase',
     name: 'Firebase',
     Icon: SiFirebase,
-    color: '#F59E0B',
+    color: '#FBBF24',
     category: 'database',
   },
   git: {
@@ -139,7 +139,7 @@ export const TECH_REGISTRY: Record<string, TechMeta> = {
     id: 'github',
     name: 'GitHub',
     Icon: SiGithub,
-    color: '#24292E',
+    color: '#F8FAFC',
     category: 'tools',
   },
   figma: {
@@ -153,14 +153,14 @@ export const TECH_REGISTRY: Record<string, TechMeta> = {
     id: 'vscode',
     name: 'VS Code',
     Icon: VscVscode,
-    color: '#007ACC',
+    color: '#38BDF8',
     category: 'tools',
   },
   docker: {
     id: 'docker',
     name: 'Docker',
     Icon: SiDocker,
-    color: '#2496ED',
+    color: '#38BDF8',
     category: 'tools',
   },
 }
@@ -184,7 +184,7 @@ export function TechBadgeIcon({
     <div
       title={name}
       aria-label={name}
-      className={`group/badge relative inline-flex items-center justify-center gap-1.5 rounded-xl border border-brown-200/75 bg-cream-50/90 hover:bg-cream-50 hover:border-brown-300 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${
+      className={`group/badge relative inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${
         showLabel ? 'px-2.5 py-1.5' : 'p-2'
       } ${className}`}
     >
@@ -195,7 +195,7 @@ export function TechBadgeIcon({
         aria-hidden="true"
       />
       {showLabel && (
-        <span className="text-xs font-medium text-brown-700 leading-none">{name}</span>
+        <span className="text-xs font-medium text-cream-100 leading-none">{name}</span>
       )}
     </div>
   )

@@ -31,10 +31,10 @@ export default function TechStack() {
   return (
     <div id="tech-stack">
       <div className="text-center mb-10 reveal">
-        <h3 className="text-2xl font-display font-bold text-brown-800 mb-2">
+        <h3 className="text-2xl font-display font-bold text-cream-50 mb-2">
           {t.techTitle}
         </h3>
-        <p className="text-brown-500 text-sm max-w-xl mx-auto">
+        <p className="text-cream-200/70 text-sm max-w-xl mx-auto">
           {t.techSubtitle}
         </p>
       </div>
@@ -43,11 +43,11 @@ export default function TechStack() {
         {CATEGORIES.map(({ key, ids }) => (
           <div
             key={key}
-            className="bg-glass border border-brown-200/60 rounded-2xl p-5 sm:p-6 shadow-sm"
+            className="bg-white/[0.03] border border-white/10 rounded-2xl p-5 sm:p-6 shadow-lg shadow-black/20"
           >
             <div className="flex items-center gap-2 mb-4">
-              <span className="w-2 h-2 rounded-full bg-brown-400" />
-              <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-brown-600">
+              <span className="w-2 h-2 rounded-full bg-sky-300/80" />
+              <h4 className="text-xs font-mono uppercase tracking-wider font-semibold text-brown-200">
                 {t.techCategories[key]}
               </h4>
             </div>
@@ -67,7 +67,7 @@ export default function TechStack() {
                         aria-hidden="true"
                       />
                     </div>
-                    <span className="text-xs font-medium text-brown-700 text-center leading-tight">
+                    <span className="text-xs font-medium text-cream-100/90 text-center leading-tight">
                       {name}
                     </span>
                   </div>

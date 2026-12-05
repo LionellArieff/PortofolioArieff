@@ -21,12 +21,12 @@ function ProjectCard({
     project.status === 'completed' ? t.statusCompleted : t.statusInDev
   const statusClass =
     project.status === 'completed'
-      ? 'bg-green-50 text-green-700 border-green-200'
-      : 'bg-amber-50 text-amber-700 border-amber-200'
+      ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+      : 'bg-amber-500/15 text-amber-300 border-amber-400/30'
 
   return (
     <div
-      className="reveal project-card hover:border-brown-300 transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover flex flex-col justify-between"
+      className="reveal project-card hover:border-brown-200/35 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/40 flex flex-col justify-between"
       style={{ transitionDelay: `${index * 90}ms` }}
     >
       <div>
@@ -34,8 +34,8 @@ function ProjectCard({
         <button
           type="button"
           onClick={() => onImageClick(project)}
-          className={`relative w-full h-56 sm:h-60 overflow-hidden border-b border-brown-100 group/img cursor-pointer block text-left ${
-            project.isMobileApp ? `bg-gradient-to-br ${project.accentBg}` : 'bg-cream-200'
+          className={`relative w-full h-56 sm:h-60 overflow-hidden border-b border-white/10 group/img cursor-pointer block text-left ${
+            project.isMobileApp ? `bg-gradient-to-br ${project.accentBg}` : 'bg-[#1A1512]'
           }`}
           title={t.viewFullPhoto}
           aria-label={`${t.viewFullPhoto}: ${project.title}`}
@@ -70,15 +70,15 @@ function ProjectCard({
           )}
 
           {/* Hover zoom pill overlay */}
-          <div className="absolute inset-0 bg-brown-900/30 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-50/95 text-brown-800 text-xs font-medium shadow-md">
+          <div className="absolute inset-0 bg-[#0E0B09]/55 opacity-0 group-hover/img:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cream-50 text-brown-900 text-xs font-medium shadow-md">
               <Eye size={14} /> {t.viewFullPhoto}
             </span>
           </div>
 
           {/* Category badge */}
           <div className="absolute top-3 left-3">
-            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-cream-50/90 text-brown-700 border border-brown-200/60 backdrop-blur-sm shadow-xs">
+            <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-[#0E0B09]/80 text-cream-100 border border-white/15 backdrop-blur-sm shadow-xs">
               <Tag size={10} />
               {project.category}
             </span>
@@ -98,29 +98,29 @@ function ProjectCard({
         {/* Card body */}
         <div className="p-6">
           <div className="mb-3">
-            <h3 className="text-brown-800 font-display font-bold text-xl leading-tight">
+            <h3 className="text-cream-50 font-display font-bold text-xl leading-tight">
               {project.title}
             </h3>
-            <p className="text-sm font-medium mt-1 text-brown-500">{project.subtitle}</p>
+            <p className="text-sm font-medium mt-1 text-brown-200/80">{project.subtitle}</p>
           </div>
 
-          <p className="text-brown-600 text-sm leading-relaxed mb-3">{project.description}</p>
+          <p className="text-cream-200/70 text-sm leading-relaxed mb-3">{project.description}</p>
 
           {/* Expandable Problem/Purpose & Role */}
           {expanded && (
-            <div className="space-y-2.5 mb-4 p-3.5 rounded-xl bg-cream-100/80 border border-brown-200/60 text-xs leading-relaxed">
+            <div className="space-y-2.5 mb-4 p-3.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs leading-relaxed">
               <div className="flex items-start gap-2">
-                <Target size={14} className="text-brown-500 shrink-0 mt-0.5" />
+                <Target size={14} className="text-sky-300 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-semibold text-brown-800">{t.problemLabel} </span>
-                  <span className="text-brown-600">{project.problemPurpose}</span>
+                  <span className="font-semibold text-cream-50">{t.problemLabel} </span>
+                  <span className="text-cream-200/75">{project.problemPurpose}</span>
                 </div>
               </div>
               <div className="flex items-start gap-2">
-                <Briefcase size={14} className="text-brown-500 shrink-0 mt-0.5" />
+                <Briefcase size={14} className="text-sky-300 shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-semibold text-brown-800">{t.roleLabel} </span>
-                  <span className="text-brown-600">{project.role}</span>
+                  <span className="font-semibold text-cream-50">{t.roleLabel} </span>
+                  <span className="text-cream-200/75">{project.role}</span>
                 </div>
               </div>
             </div>
@@ -129,13 +129,13 @@ function ProjectCard({
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
-            className="text-xs text-brown-500 hover:text-brown-700 transition-colors mb-4 font-mono cursor-pointer"
+            className="text-xs text-sky-300 hover:text-cream-50 transition-colors mb-4 font-mono cursor-pointer"
           >
             {expanded ? `↑ ${t.showLess}` : `↓ ${t.readMore}`}
           </button>
 
           {/* Tech stack: Realistic Official Logos */}
-          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-brown-100">
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10">
             {project.techIds.map((techId) => (
               <TechBadgeIcon key={techId} techId={techId} size={17} />
             ))}
@@ -145,7 +145,7 @@ function ProjectCard({
 
       {/* Action buttons */}
       <div className="p-6 pt-0">
-        <div className="flex gap-3 pt-4 border-t border-brown-100">
+        <div className="flex gap-3 pt-4 border-t border-white/10">
           {project.github ? (
             <a
               href={project.github}
@@ -157,7 +157,7 @@ function ProjectCard({
               {t.github}
             </a>
           ) : (
-            <span className="text-xs text-brown-400 flex items-center gap-1.5 flex-1 justify-center px-4 py-2 font-mono">
+            <span className="text-xs text-cream-200/50 flex items-center gap-1.5 flex-1 justify-center px-4 py-2 font-mono">
               <Github size={14} />
               {t.privateRepo}
             </span>
@@ -185,8 +185,11 @@ export default function Projects() {
   const [modalProject, setModalProject] = useState<ProjectData | null>(null)
 
   return (
-    <section id="projects" className="relative py-24 lg:py-32 bg-cream-100">
-      <div className="absolute inset-0 bg-gradient-to-b from-cream-200/40 via-cream-100 to-cream-200/40 pointer-events-none" />
+    <section
+      id="projects"
+      className="relative py-24 lg:py-32 bg-[#0E0B09] border-t border-white/[0.06]"
+    >
+      <div className="absolute inset-0 bg-gradient-to-b from-[#130F0C]/40 via-[#0E0B09] to-[#130F0C]/40 pointer-events-none" />
 
       <div className="container-max section-padding relative">
         {/* Section header */}
@@ -216,13 +219,13 @@ export default function Projects() {
 
         {/* Footer note */}
         <div className="reveal text-center mt-12">
-          <p className="text-brown-400 text-sm">
+          <p className="text-cream-200/60 text-sm">
             {t.moreOnGithub}{' '}
             <a
               href="https://github.com/LionellArieff"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brown-600 hover:text-brown-800 transition-colors inline-flex items-center gap-1 font-medium link-underline"
+              className="text-cream-50 hover:text-sky-300 transition-colors inline-flex items-center gap-1 font-medium link-underline"
             >
               <Github size={14} />
               GitHub @LionellArieff
@@ -238,38 +241,38 @@ export default function Projects() {
           onClick={() => setModalProject(null)}
         >
           <div
-            className="relative bg-cream-50 border border-brown-200 rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden my-auto"
+            className="relative bg-[#16110E] border border-white/15 rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between p-4 border-b border-brown-100 bg-cream-100">
+            <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#1B1410]">
               <div>
-                <h3 className="text-brown-800 font-bold font-display text-base">
+                <h3 className="text-cream-50 font-bold font-display text-base">
                   {modalProject.title}
                 </h3>
-                <p className="text-brown-500 text-xs">{modalProject.subtitle}</p>
+                <p className="text-cream-200/65 text-xs">{modalProject.subtitle}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setModalProject(null)}
-                className="p-1.5 rounded-lg text-brown-500 hover:bg-brown-200 transition-colors"
+                className="p-1.5 rounded-lg text-cream-200/75 hover:bg-white/10 hover:text-cream-50 transition-colors cursor-pointer"
                 aria-label="Close"
               >
                 <X size={18} />
               </button>
             </div>
-            <div className="p-4 sm:p-6 flex items-center justify-center max-h-[65vh] overflow-auto bg-brown-950/10">
+            <div className="p-4 sm:p-6 flex items-center justify-center max-h-[65vh] overflow-auto bg-[#0E0B09]">
               <img
                 src={modalProject.image}
                 alt={modalProject.title}
-                className="max-h-[60vh] w-auto object-contain rounded-lg shadow-xl border border-brown-200"
+                className="max-h-[60vh] w-auto object-contain rounded-lg shadow-xl border border-white/10"
               />
             </div>
-            <div className="p-4 sm:p-5 bg-cream-50 border-t border-brown-100 space-y-2 text-sm">
-              <p className="text-brown-700">
+            <div className="p-4 sm:p-5 bg-[#16110E] border-t border-white/10 space-y-2 text-sm">
+              <p className="text-cream-100">
                 <span className="font-semibold">{t.problemLabel}</span> {modalProject.problemPurpose}
               </p>
-              <p className="text-brown-600 text-xs">
-                <span className="font-semibold text-brown-700">{t.roleLabel}</span> {modalProject.role}
+              <p className="text-cream-200/75 text-xs">
+                <span className="font-semibold text-cream-100">{t.roleLabel}</span> {modalProject.role}
               </p>
             </div>
           </div>

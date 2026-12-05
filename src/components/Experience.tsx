@@ -23,8 +23,11 @@ export default function Experience() {
   const t = getTranslations(lang).experience
 
   return (
-    <section id="experience" className="relative py-24 lg:py-32 bg-cream-200/60">
-      <div className="absolute inset-0 bg-gradient-to-b from-cream-100 to-cream-200/60 pointer-events-none" />
+    <section
+      id="experience"
+      className="relative py-24 lg:py-32 bg-[#130F0C] border-t border-white/[0.06]"
+    >
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0E0B09]/40 to-[#130F0C] pointer-events-none" />
 
       <div className="container-max section-padding relative">
         {/* Section header */}
@@ -46,38 +49,38 @@ export default function Experience() {
             const icons = HIGHLIGHT_ICONS[i] || [GraduationCap]
             return (
               <div key={exp.role} className="reveal relative pl-8 pb-10">
-                <div className="absolute left-0 top-2 w-3.5 h-3.5 rounded-full bg-brown-400 ring-4 ring-brown-200/60 z-10" />
+                <div className="absolute left-0 top-2 w-3.5 h-3.5 rounded-full bg-sky-300 ring-4 ring-sky-400/20 z-10" />
                 {t.items.length > 1 && i < t.items.length - 1 && (
-                  <div className="absolute left-[6px] top-5 w-0.5 h-full bg-gradient-to-b from-brown-300/50 to-transparent" />
+                  <div className="absolute left-[6px] top-5 w-0.5 h-full bg-gradient-to-b from-brown-200/40 to-transparent" />
                 )}
 
                 <div
-                  className="bg-glass border border-brown-200/60 hover:border-brown-300
+                  className="bg-glass border border-white/10 hover:border-brown-200/35
                              rounded-2xl p-6 lg:p-8 ml-4 transition-all duration-300
-                             hover:shadow-card-hover group shadow-sm"
+                             hover:shadow-xl hover:shadow-black/30 group shadow-lg shadow-black/20"
                 >
                   {/* Header */}
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <CalendarDays size={13} className="text-brown-400" />
-                        <span className="text-brown-500 text-xs font-mono font-medium">
+                        <CalendarDays size={13} className="text-brown-200/80" />
+                        <span className="text-brown-200/80 text-xs font-mono font-medium">
                           {exp.period}
                         </span>
                       </div>
-                      <h3 className="text-brown-800 font-display font-bold text-xl leading-snug">
+                      <h3 className="text-cream-50 font-display font-bold text-xl leading-snug">
                         {exp.role}
                       </h3>
-                      <p className="text-brown-500 text-sm mt-0.5">
-                        {exp.org} &mdash; <span className="text-brown-600">{exp.orgFull}</span>
+                      <p className="text-cream-200/75 text-sm mt-0.5">
+                        {exp.org} &mdash; <span className="text-cream-100">{exp.orgFull}</span>
                       </p>
                     </div>
-                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-brown-200/60 text-brown-700 border border-brown-200 flex-shrink-0">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white/[0.07] text-cream-100 border border-white/15 flex-shrink-0">
                       {exp.type}
                     </span>
                   </div>
 
-                  <p className="text-brown-500 text-sm leading-relaxed mb-5">
+                  <p className="text-cream-200/70 text-sm leading-relaxed mb-5">
                     {exp.description}
                   </p>
 
@@ -86,20 +89,20 @@ export default function Experience() {
                       const Icon = icons[hIdx % icons.length]
                       return (
                         <div key={text} className="flex items-start gap-3">
-                          <div className="w-7 h-7 rounded-lg bg-brown-200/60 border border-brown-200 flex items-center justify-center flex-shrink-0 mt-0.5">
-                            <Icon size={12} className="text-brown-500" />
+                          <div className="w-7 h-7 rounded-lg bg-white/[0.06] border border-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <Icon size={12} className="text-sky-300" />
                           </div>
-                          <span className="text-brown-600 text-sm leading-relaxed">{text}</span>
+                          <span className="text-cream-200/80 text-sm leading-relaxed">{text}</span>
                         </div>
                       )
                     })}
                   </div>
 
-                  <div className="flex flex-wrap gap-2 pt-4 border-t border-brown-200/60">
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
                     {exp.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-brown-100/80 border border-brown-200/60 text-brown-600"
+                        className="px-2.5 py-1 rounded-md text-xs font-medium bg-white/[0.05] border border-white/10 text-cream-200/80"
                       >
                         {tag}
                       </span>
@@ -110,8 +113,8 @@ export default function Experience() {
             )
           })}
 
-          <div className="reveal pl-12 text-brown-400 text-sm font-mono flex items-center gap-2">
-            <span className="w-6 h-px bg-brown-300" />
+          <div className="reveal pl-12 text-cream-200/55 text-sm font-mono flex items-center gap-2">
+            <span className="w-6 h-px bg-white/15" />
             {t.moreComing}
           </div>
         </div>

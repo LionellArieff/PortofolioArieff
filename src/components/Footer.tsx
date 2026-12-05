@@ -33,18 +33,18 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative border-t border-brown-200/60 bg-cream-200/60">
+    <footer className="relative border-t border-white/10 bg-[#0A0806]">
       <div className="container-max section-padding py-12">
         <div className="grid sm:grid-cols-3 gap-8 mb-10">
           <div>
-            <span className="font-display font-black text-xl tracking-widest text-brown-700 block mb-3">
+            <span className="font-display font-black text-xl tracking-widest text-cream-50 block mb-3">
               ARIEFF
             </span>
-            <p className="text-brown-500 text-sm leading-relaxed max-w-xs">{t.tagline}</p>
+            <p className="text-cream-200/65 text-sm leading-relaxed max-w-xs">{t.tagline}</p>
           </div>
 
           <div>
-            <p className="text-brown-500 text-xs font-mono uppercase tracking-wider mb-4">
+            <p className="text-brown-200/80 text-xs font-mono uppercase tracking-wider mb-4">
               {t.navigate}
             </p>
             <ul className="space-y-2">
@@ -56,7 +56,7 @@ export default function Footer() {
                       e.preventDefault()
                       handleNavClick(link.href)
                     }}
-                    className="text-brown-400 text-sm hover:text-brown-700 transition-colors link-underline"
+                    className="text-cream-200/65 text-sm hover:text-cream-50 transition-colors link-underline"
                   >
                     {link.label}
                   </a>
@@ -66,7 +66,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <p className="text-brown-500 text-xs font-mono uppercase tracking-wider mb-4">
+            <p className="text-brown-200/80 text-xs font-mono uppercase tracking-wider mb-4">
               {t.connect}
             </p>
             <div className="flex flex-col gap-3">
@@ -76,9 +76,9 @@ export default function Footer() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-brown-400 text-sm hover:text-brown-700 transition-colors group"
+                  className="inline-flex items-center gap-2.5 text-cream-200/65 text-sm hover:text-cream-50 transition-colors group"
                 >
-                  <Icon size={15} className="group-hover:text-brown-500 transition-colors" />
+                  <Icon size={15} className="group-hover:text-sky-300 transition-colors" />
                   {label}
                 </a>
               ))}
@@ -86,12 +86,12 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-brown-200/60 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-brown-400 text-xs font-mono">
+        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-cream-200/50 text-xs font-mono">
             &copy; {currentYear} Arief Dwi Firmansyah. {t.rights}
           </p>
-          <p className="text-brown-400 text-xs flex items-center gap-1.5">
-            {t.builtWith} <Heart size={11} className="text-brown-400" /> {t.using}
+          <p className="text-cream-200/50 text-xs flex items-center gap-1.5">
+            {t.builtWith} <Heart size={11} className="text-sky-300" /> {t.using}
           </p>
         </div>
       </div>

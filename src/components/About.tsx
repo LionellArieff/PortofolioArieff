@@ -51,16 +51,16 @@ const INTEREST_ICONS = [Mountain, Footprints, Code2, Palette]
 
 const colorMap = {
   primary: {
-    icon: 'text-brown-600',
-    iconBg: 'bg-brown-200/60',
-    iconBorder: 'border-brown-200',
-    glow: 'group-hover:border-brown-300 group-hover:bg-cream-50/80',
+    icon: 'text-sky-300',
+    iconBg: 'bg-sky-400/10',
+    iconBorder: 'border-sky-300/20',
+    glow: 'group-hover:border-sky-300/35 group-hover:bg-white/[0.06]',
   },
   accent: {
-    icon: 'text-brown-500',
-    iconBg: 'bg-brown-100/80',
-    iconBorder: 'border-brown-200/80',
-    glow: 'group-hover:border-brown-200 group-hover:bg-cream-50/60',
+    icon: 'text-brown-200',
+    iconBg: 'bg-brown-300/10',
+    iconBorder: 'border-brown-200/20',
+    glow: 'group-hover:border-brown-200/35 group-hover:bg-white/[0.06]',
   },
 }
 
@@ -70,8 +70,8 @@ export default function About() {
   const heroT = getTranslations(lang).hero
 
   return (
-    <section id="about" className="relative py-24 lg:py-32 bg-cream-100">
-      <div className="absolute inset-0 bg-gradient-to-b from-cream-100 via-cream-200/40 to-cream-100 pointer-events-none" />
+    <section id="about" className="relative py-24 lg:py-32 bg-[#0E0B09]">
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0E0B09] via-[#130F0C]/60 to-[#0E0B09] pointer-events-none" />
 
       <div className="container-max section-padding relative">
         {/* Section header */}
@@ -91,7 +91,7 @@ export default function About() {
         <div className="grid lg:grid-cols-5 gap-10 lg:gap-16 items-start mb-20">
           {/* Text content */}
           <div className="lg:col-span-3 reveal-left">
-            <div className="space-y-5 text-brown-600 leading-relaxed">
+            <div className="space-y-5 text-cream-200/75 leading-relaxed">
               {t.bio.map((paragraph, idx) => (
                 <p key={idx}>{paragraph}</p>
               ))}
@@ -100,22 +100,22 @@ export default function About() {
 
           {/* Quick info card */}
           <div className="lg:col-span-2 reveal-right">
-            <div className="bg-glass border border-brown-200/60 rounded-2xl p-6 shadow-sm">
-              <h3 className="text-brown-800 font-semibold text-sm uppercase tracking-wider mb-5 font-mono">
+            <div className="bg-glass border border-white/10 rounded-2xl p-6 shadow-xl shadow-black/25">
+              <h3 className="text-cream-50 font-semibold text-sm uppercase tracking-wider mb-5 font-mono">
                 {t.quickInfoTitle}
               </h3>
               <dl className="space-y-4">
                 {t.quickInfo.map(({ label, value }) => (
                   <div key={label} className="flex gap-3">
-                    <dt className="text-brown-400 text-sm w-24 flex-shrink-0 font-mono">{label}</dt>
-                    <dd className="text-brown-700 text-sm font-medium break-all">{value}</dd>
+                    <dt className="text-brown-200/70 text-sm w-24 flex-shrink-0 font-mono">{label}</dt>
+                    <dd className="text-cream-100 text-sm font-medium break-all">{value}</dd>
                   </div>
                 ))}
               </dl>
 
               {/* Interests */}
-              <div className="mt-6 pt-5 border-t border-brown-200/60">
-                <p className="text-brown-400 text-xs font-mono uppercase tracking-wider mb-3">
+              <div className="mt-6 pt-5 border-t border-white/10">
+                <p className="text-brown-200/70 text-xs font-mono uppercase tracking-wider mb-3">
                   {t.interestsLabel}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -125,9 +125,9 @@ export default function About() {
                       <span
                         key={label}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg
-                                   bg-brown-100/80 border border-brown-200/60 text-xs text-brown-600"
+                                   bg-white/[0.05] border border-white/10 text-xs text-cream-200/85"
                       >
-                        <Icon size={12} className="text-brown-400" />
+                        <Icon size={12} className="text-sky-300/80" />
                         {label}
                       </span>
                     )
@@ -136,7 +136,7 @@ export default function About() {
               </div>
 
               {/* CV buttons */}
-              <div className="mt-6 pt-5 border-t border-brown-200/60 flex flex-col gap-2">
+              <div className="mt-6 pt-5 border-t border-white/10 flex flex-col gap-2">
                 <a
                   href="/cv-arief-dwi-firmansyah.pdf"
                   target="_blank"
@@ -163,10 +163,10 @@ export default function About() {
         {/* Skills grid */}
         <div className="mb-20">
           <div className="text-center mb-10 reveal">
-            <h3 className="text-2xl font-display font-bold text-brown-800 mb-2">
+            <h3 className="text-2xl font-display font-bold text-cream-50 mb-2">
               {t.skillsTitle}
             </h3>
-            <p className="text-brown-500 text-sm">{t.skillsSubtitle}</p>
+            <p className="text-cream-200/65 text-sm">{t.skillsSubtitle}</p>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -186,15 +186,15 @@ export default function About() {
                     <Icon size={18} className={c.icon} />
                   </div>
 
-                  <h4 className="text-brown-800 font-semibold text-base mb-2 font-display">
+                  <h4 className="text-cream-50 font-semibold text-base mb-2 font-display">
                     {skill.title}
                   </h4>
-                  <p className="text-brown-500 text-sm leading-relaxed mb-5">
+                  <p className="text-cream-200/70 text-sm leading-relaxed mb-5">
                     {skill.description}
                   </p>
 
                   {/* Realistic Tech Icons (Logo-only with tooltips) */}
-                  <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-brown-200/40">
+                  <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/10">
                     {meta.techIds.map((id) => (
                       <TechBadgeIcon key={id} techId={id} size={18} />
                     ))}

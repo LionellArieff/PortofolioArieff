@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react'
 import {
   Github,
   Linkedin,
@@ -10,15 +10,33 @@ import {
   X,
   ZoomIn,
   Terminal,
-  Layers,
 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { getTranslations } from '../i18n/translations'
 import { TECH_REGISTRY } from './TechIcons'
 
-const HERO_TECH_ORBIT = ['react', 'flutter', 'laravel', 'mysql']
+const HERO_TECH_IDS = ['react', 'flutter', 'laravel', 'php', 'mysql', 'python']
 
-export default function Hero() {
+const BARCODE_BARS = [
+  { x: 0, w: 2 },
+  { x: 4, w: 1 },
+  { x: 7, w: 3 },
+  { x: 12, w: 1 },
+  { x: 15, w: 2 },
+  { x: 19, w: 1 },
+  { x: 22, w: 3 },
+  { x: 27, w: 1.5 },
+  { x: 31, w: 1 },
+  { x: 34, w: 2.5 },
+  { x: 38, w: 1 },
+  { x: 41, w: 2 },
+  { x: 45, w: 1 },
+  { x: 48, w: 3 },
+  { x: 53, w: 1 },
+  { x: 56, w: 2 },
+]
+
+export default function Hero({ introReady = true }: { introReady?: boolean }) {
   const { lang } = useLanguage()
   const t = getTranslations(lang).hero
 
@@ -27,7 +45,18 @@ export default function Hero() {
   const [isDeleting, setIsDeleting] = useState(false)
   const [charIndex, setCharIndex] = useState(0)
   const [showProfileModal, setShowProfileModal] = useState(false)
-  const visualRef = useRef<HTMLDivElement>(null)
+
+  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 })
+  const [spotlight, setSpotlight] = useState({ x: 50, y: 35 })
+  const [canTilt, setCanTilt] = useState(false)
+  const cardWrapperRef = useRef<HTMLDivElement>(null)
+
+  // Detect desktop fine-pointer without reduced-motion preference
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches
+    setCanTilt(!prefersReduced && !isCoarse)
+  }, [])
 
   // Reset typewriter smoothly when language changes
   useEffect(() => {
@@ -47,14 +76,14 @@ export default function Hero() {
       timeout = setTimeout(() => {
         setDisplayedRole(currentRole.slice(0, charIndex + 1))
         setCharIndex(charIndex + 1)
-      }, 80)
+      }, 75)
     } else if (!isDeleting && charIndex === currentRole.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 2000)
+      timeout = setTimeout(() => setIsDeleting(true), 2100)
     } else if (isDeleting && charIndex > 0) {
       timeout = setTimeout(() => {
         setDisplayedRole(currentRole.slice(0, charIndex - 1))
         setCharIndex(charIndex - 1)
-      }, 40)
+      }, 38)
     } else if (isDeleting && charIndex === 0) {
       setIsDeleting(false)
       setRoleIndex((prev) => (prev + 1) % roles.length)
@@ -63,121 +92,213 @@ export default function Hero() {
     return () => clearTimeout(timeout)
   }, [charIndex, isDeleting, roleIndex, t.roles])
 
-  // Subtle parallax on mouse move (disabled on touch/reduced motion)
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const isTouch = window.matchMedia('(pointer: coarse)').matches
-    if (prefersReduced || isTouch) return
+  const handleCardMouseMove = (e: ReactMouseEvent<HTMLDivElement>) => {
+    if (!canTilt || !cardWrapperRef.current) return
+    const rect = cardWrapperRef.current.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width
+    const py = (e.clientY - rect.top) / rect.height
 
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!visualRef.current) return
-      const { innerWidth, innerHeight } = window
-      const x = (e.clientX / innerWidth - 0.5) * 12
-      const y = (e.clientY / innerHeight - 0.5) * 12
-      visualRef.current.style.transform = `translate3d(${x * 0.5}px, ${y * 0.5}px, 0)`
-    }
+    const rotateY = (px - 0.5) * 12 // max ±6deg
+    const rotateX = (0.5 - py) * 12 // max ±6deg
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true })
-    return () => window.removeEventListener('mousemove', handleMouseMove)
-  }, [])
+    setTilt({ rotateX, rotateY })
+    setSpotlight({ x: Math.round(px * 100), y: Math.round(py * 100) })
+  }
+
+  const handleCardMouseLeave = () => {
+    setTilt({ rotateX: 0, rotateY: 0 })
+    setSpotlight({ x: 50, y: 35 })
+  }
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const marqueeText = `${t.marqueeItems.join('  ✦  ')}  ✦  `
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-cream-100"
+      className="relative bg-[#0E0B09] text-cream-50 overflow-hidden pt-20 md:pt-24"
     >
-      {/* Warm grid background */}
-      <div className="absolute inset-0 grid-bg opacity-100 pointer-events-none" />
+      {/* Subtle dark architectural grid */}
+      <div className="absolute inset-0 grid-bg-dark opacity-90 pointer-events-none" />
 
-      {/* Soft ambient blobs */}
+      {/* Dual ambient radial glows */}
       <div
-        className="absolute top-1/4 left-1/4 w-[480px] h-[480px] rounded-full blur-[110px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(201,169,138,0.22) 0%, transparent 70%)' }}
+        className="absolute -top-10 right-[5%] w-[520px] h-[520px] rounded-full blur-[120px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(56,189,248,0.16) 0%, rgba(14,11,9,0) 70%)',
+        }}
       />
       <div
-        className="absolute bottom-1/4 right-1/4 w-[380px] h-[380px] rounded-full blur-[90px] pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(155,118,83,0.14) 0%, transparent 70%)' }}
+        className="absolute bottom-24 left-[2%] w-[480px] h-[480px] rounded-full blur-[110px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(155,118,83,0.16) 0%, rgba(14,11,9,0) 70%)',
+        }}
       />
 
-      {/* Top/bottom vignette */}
-      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-cream-100 to-transparent pointer-events-none" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-cream-100 to-transparent pointer-events-none" />
+      {/* Ultra-subtle editorial background watermark */}
+      <div
+        aria-hidden="true"
+        className="font-serif uppercase text-white/[0.025] text-[22vw] select-none pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 leading-none whitespace-nowrap"
+      >
+        ARIEFF
+      </div>
 
-      <div className="container-max section-padding w-full pt-24 pb-16 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* ── LEFT: Content (7 cols) ── */}
-          <div className="order-2 lg:order-1 lg:col-span-7 relative z-20">
-            {/* Status badge */}
-            <div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium mb-6
-                         bg-green-50 text-green-700 border border-green-200/80"
-              style={{ animation: 'fadeIn 0.5s ease-out 0.15s both' }}
+      {/* Main Container */}
+      <div className="container-max section-padding relative z-10 pb-8 lg:pb-12">
+        {/* Top Editorial Micro-Row */}
+        <div
+          className={`flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 lg:mb-8 border-b border-white/10 transition-all duration-700 ease-out ${
+            introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+          }`}
+          style={{ transitionDelay: introReady ? '140ms' : '0ms' }}
+        >
+          {/* Live Status Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs font-medium">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+            </span>
+            <span>{t.status}</span>
+          </div>
+
+          {/* Barcode + Location & Campus */}
+          <div className="flex items-center gap-3 text-right">
+            <svg
+              width="52"
+              height="20"
+              viewBox="0 0 60 24"
+              fill="none"
+              className="text-cream-200/70 hidden sm:block flex-shrink-0"
+              aria-hidden="true"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+              {BARCODE_BARS.map((bar, idx) => (
+                <rect key={idx} x={bar.x} y="0" width={bar.w} height="24" fill="currentColor" />
+              ))}
+            </svg>
+            <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+              <span className="font-serif italic text-cream-100 text-base">{t.locationLine}</span>
+              <span className="text-cream-200/35" aria-hidden="true">
+                •
               </span>
-              {t.status}
+              <span className="font-mono text-[11px] tracking-wider uppercase text-cream-200/65">
+                {t.campusLine}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 12-Column Asymmetric Split */}
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
+          {/* ── LEFT COLUMN (7 cols): Identity, Tech Strip, CTAs ── */}
+          <div className="lg:col-span-7 order-2 lg:order-1 relative z-20">
+            {/* Eyebrow badge */}
+            <div
+              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-sky-300 font-mono text-xs tracking-widest uppercase mb-5 transition-all duration-700 ease-out ${
+                introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+              }`}
+              style={{ transitionDelay: introReady ? '200ms' : '0ms' }}
+            >
+              <Terminal size={12} aria-hidden="true" />
+              <span>{t.eyebrow}</span>
             </div>
 
-            {/* Greeting */}
-            <p
-              className="text-brown-500 text-base sm:text-lg font-medium mb-1.5"
-              style={{ animation: 'fadeUp 0.5s ease-out 0.2s both' }}
-            >
-              {t.greeting}
-            </p>
-
-            {/* Name */}
-            <h1
-              className="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-brown-800 leading-[1.08] mb-3"
-              style={{ animation: 'fadeUp 0.5s ease-out 0.3s both' }}
-            >
-              Arief Dwi <span className="text-gradient-brown">Firmansyah</span>
+            {/* Stacked Editorial Headline */}
+            <h1 aria-label="Arief Dwi Firmansyah" className="select-none">
+              <span className="block overflow-hidden">
+                <span
+                  className={`block font-display font-black tracking-tight text-cream-50 text-4xl sm:text-6xl xl:text-[4.5rem] leading-[1.0] transition-transform duration-700 ease-out ${
+                    introReady ? 'translate-y-0' : 'translate-y-full'
+                  }`}
+                  style={{ transitionDelay: introReady ? '240ms' : '0ms' }}
+                >
+                  ARIEF DWI
+                </span>
+              </span>
+              <span className="block overflow-hidden pb-1">
+                <span
+                  className={`block font-serif italic font-semibold text-5xl sm:text-7xl xl:text-[5.25rem] leading-[0.98] bg-gradient-to-r from-cream-50 via-brown-200 to-sky-300 bg-clip-text text-transparent transition-transform duration-700 ease-out ${
+                    introReady ? 'translate-y-0' : 'translate-y-full'
+                  }`}
+                  style={{ transitionDelay: introReady ? '330ms' : '0ms' }}
+                >
+                  Firmansyah
+                </span>
+              </span>
             </h1>
 
-            {/* Prominent Full Stack Developer Identity */}
+            {/* Dynamic Typewriter Specialty Line */}
             <div
-              className="mb-4"
-              style={{ animation: 'fadeUp 0.5s ease-out 0.38s both' }}
+              className={`flex items-center gap-2 font-mono text-sm sm:text-base text-cream-200/80 mt-4 mb-4 transition-all duration-700 ease-out ${
+                introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+              }`}
+              style={{ transitionDelay: introReady ? '390ms' : '0ms' }}
             >
-              <h2 className="text-2xl sm:text-3xl font-display font-extrabold text-brown-700 tracking-tight flex flex-wrap items-center gap-2.5">
-                <span>{t.roleHeadline}</span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-brown-200/60 border border-brown-300/60 text-xs font-mono font-semibold text-brown-700">
-                  <Layers size={13} />
-                  Frontend &rarr; Backend
-                </span>
-              </h2>
-            </div>
-
-            {/* Subtle typewriter specialty */}
-            <div
-              className="flex items-center gap-2 text-base sm:text-lg text-brown-500 font-medium mb-5"
-              style={{ animation: 'fadeUp 0.5s ease-out 0.45s both' }}
-            >
-              <span className="text-brown-400 font-mono">&gt;</span>
-              <span className="font-mono">
+              <span className="text-sky-300">&gt;</span>
+              <span>
                 {displayedRole}
-                <span className="cursor-blink text-brown-500">|</span>
+                <span className="cursor-blink text-brown-200">|</span>
               </span>
             </div>
 
-            {/* Positioning description */}
+            {/* Positioning Description */}
             <p
-              className="text-brown-600 text-base sm:text-lg leading-relaxed mb-8 max-w-xl"
-              style={{ animation: 'fadeUp 0.5s ease-out 0.52s both' }}
+              className={`text-sm sm:text-base lg:text-lg text-cream-200/70 max-w-xl leading-relaxed mb-6 transition-all duration-700 ease-out ${
+                introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+              }`}
+              style={{ transitionDelay: introReady ? '440ms' : '0ms' }}
             >
               {t.description}
             </p>
 
-            {/* CTA Buttons — all explicitly clickable */}
+            {/* Interactive Official Tech Stack Strip */}
             <div
-              className="flex flex-wrap gap-3 sm:gap-4 mb-9 relative z-20"
-              style={{ animation: 'fadeUp 0.5s ease-out 0.6s both' }}
+              className={`inline-flex flex-wrap items-center gap-2 p-2 rounded-2xl bg-white/[0.04] border border-white/10 mb-7 transition-all duration-700 ease-out ${
+                introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+              }`}
+              style={{ transitionDelay: introReady ? '500ms' : '0ms' }}
+            >
+              {HERO_TECH_IDS.map((id) => {
+                const tech = TECH_REGISTRY[id]
+                if (!tech) return null
+                const { Icon, name, color } = tech
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => scrollTo('tech-stack')}
+                    title={name}
+                    aria-label={name}
+                    className="p-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.15] border border-white/5 hover:border-white/20 hover:-translate-y-0.5 transition-all cursor-pointer"
+                  >
+                    <Icon
+                      size={17}
+                      style={{ color }}
+                      className="drop-shadow-[0_0_8px_rgba(255,255,255,0.16)]"
+                      aria-hidden="true"
+                    />
+                  </button>
+                )
+              })}
+
+              <button
+                type="button"
+                onClick={() => scrollTo('fullstack-flow')}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-mono text-cream-200/80 hover:text-cream-50 hover:bg-white/[0.08] transition-colors cursor-pointer"
+              >
+                <span>+ Full Stack</span>
+                <ArrowDown size={12} aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* High-Contrast CTA Buttons */}
+            <div
+              className={`flex flex-wrap gap-3 mb-7 transition-all duration-700 ease-out ${
+                introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+              }`}
+              style={{ transitionDelay: introReady ? '560ms' : '0ms' }}
             >
               <a
                 href="#projects"
@@ -185,41 +306,40 @@ export default function Hero() {
                   e.preventDefault()
                   scrollTo('projects')
                 }}
-                className="btn-primary group cursor-pointer"
+                className="bg-cream-50 text-brown-900 hover:bg-brown-200 font-semibold px-5 py-3 rounded-xl inline-flex items-center gap-2 text-sm transition-all shadow-lg shadow-black/30 cursor-pointer group"
               >
-                <ExternalLink size={16} className="group-hover:rotate-12 transition-transform" />
-                {t.ctaProjects}
+                <ExternalLink size={15} className="group-hover:rotate-12 transition-transform" />
+                <span>{t.ctaProjects}</span>
               </a>
 
               <a
                 href="/cv-arief-dwi-firmansyah.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-secondary group cursor-pointer"
+                className="bg-white/[0.07] text-cream-50 border border-white/15 hover:bg-white/[0.14] hover:border-cream-200/40 font-semibold px-5 py-3 rounded-xl inline-flex items-center gap-2 text-sm transition-all cursor-pointer group"
               >
-                <Eye size={16} className="group-hover:scale-110 transition-transform" />
-                {t.ctaViewCv}
+                <Eye size={15} className="group-hover:scale-110 transition-transform" />
+                <span>{t.ctaViewCv}</span>
               </a>
 
               <a
                 href="/cv-arief-dwi-firmansyah.pdf"
                 download="CV_Arief_Dwi_Firmansyah.pdf"
-                className="btn-secondary group cursor-pointer"
+                className="bg-white/[0.04] text-cream-100 border border-white/15 hover:bg-white/[0.12] hover:border-cream-200/40 font-semibold px-5 py-3 rounded-xl inline-flex items-center gap-2 text-sm transition-all cursor-pointer group"
               >
-                <Download size={16} className="group-hover:translate-y-0.5 transition-transform" />
-                {t.ctaDownloadCv}
+                <Download size={15} className="group-hover:translate-y-0.5 transition-transform" />
+                <span>{t.ctaDownloadCv}</span>
               </a>
             </div>
 
-            {/* Social links */}
+            {/* Social Links + Subtle Motto */}
             <div
-              className="flex items-center gap-4 relative z-20"
-              style={{ animation: 'fadeUp 0.5s ease-out 0.68s both' }}
+              className={`flex flex-wrap items-center gap-4 transition-all duration-700 ease-out ${
+                introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+              }`}
+              style={{ transitionDelay: introReady ? '620ms' : '0ms' }}
             >
-              <span className="text-xs text-brown-400 font-mono uppercase tracking-wider">
-                {t.followMe}
-              </span>
-              <div className="flex gap-3">
+              <div className="flex items-center gap-2.5">
                 {[
                   {
                     href: 'https://github.com/LionellArieff',
@@ -243,201 +363,128 @@ export default function Hero() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className="p-2.5 rounded-xl border border-brown-200/80 bg-cream-50/70 text-brown-500
-                               hover:text-brown-800 hover:border-brown-400 hover:bg-cream-50 hover:-translate-y-0.5
+                    className="p-2.5 rounded-xl border border-white/15 bg-white/[0.05] text-cream-200
+                               hover:text-cream-50 hover:border-sky-300/40 hover:bg-white/[0.12] hover:-translate-y-0.5
                                transition-all duration-200 cursor-pointer"
                   >
-                    <Icon size={18} />
+                    <Icon size={17} />
                   </a>
                 ))}
               </div>
+
+              <span className="hidden sm:inline-block h-5 w-px bg-white/15" aria-hidden="true" />
+
+              <p className="text-xs sm:text-sm font-serif italic text-cream-200/60 max-w-sm">
+                &ldquo;{t.principleQuote}&rdquo;
+              </p>
             </div>
           </div>
 
-          {/* ── RIGHT: Interactive Developer Workspace + Profile (5 cols) ── */}
-          <div
-            className="order-1 lg:order-2 lg:col-span-5 flex justify-center lg:justify-end relative z-20"
-            style={{ animation: 'fadeIn 0.8s ease-out 0.4s both' }}
-          >
+          {/* ── RIGHT COLUMN (5 cols): Interactive 3D Spotlight Portrait ── */}
+          <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end relative z-20">
             <div
-              ref={visualRef}
-              className="relative flex flex-col items-center"
-              style={{ transition: 'transform 0.15s ease-out' }}
+              ref={cardWrapperRef}
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+              className="[perspective:1000px] relative w-full max-w-[310px] sm:max-w-[355px] lg:max-w-[385px]"
             >
-              {/* Subtle connecting SVG network lines behind profile */}
-              <svg
-                className="absolute -inset-8 w-[calc(100%+4rem)] h-[calc(100%+4rem)] pointer-events-none opacity-35 hidden sm:block"
-                viewBox="0 0 400 400"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="165"
-                  stroke="#9B7653"
-                  strokeWidth="1"
-                  strokeDasharray="6 8"
-                  className="origin-center animate-spin-slower"
-                />
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="138"
-                  stroke="#C9A98A"
-                  strokeWidth="1"
-                  strokeDasharray="3 6"
-                />
-              </svg>
-
-              {/* Soft warm glow */}
-              <div
-                className="absolute inset-0 rounded-full blur-3xl scale-110 pointer-events-none"
-                style={{ background: 'radial-gradient(circle, rgba(201,169,138,0.35) 0%, transparent 70%)' }}
-              />
-
-              {/* Profile image container — clickable */}
-              <button
-                type="button"
-                onClick={() => setShowProfileModal(true)}
-                title={t.clickPhotoTitle}
-                aria-label={t.clickPhotoTitle}
-                className="relative w-52 h-52 sm:w-68 sm:h-68 lg:w-72 lg:h-72 xl:w-80 xl:h-80
-                           rounded-full overflow-hidden
-                           border-2 border-brown-300/70
-                           shadow-glow-brown bg-cream-200
-                           animate-border-glow transition-all duration-300
-                           hover:border-brown-500 cursor-pointer group/profile focus-visible:ring-2 focus-visible:ring-brown-500"
-              >
-                <img
-                  src="/profile.jpg"
-                  alt="Arief Dwi Firmansyah"
-                  className="w-full h-full object-cover object-top group-hover/profile:scale-105 transition-transform duration-700 ease-out"
-                />
-
-                {/* Hover zoom overlay */}
-                <div className="absolute inset-0 bg-brown-900/30 opacity-0 group-hover/profile:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cream-50/95 text-brown-800 text-xs font-semibold shadow-md">
-                    <ZoomIn size={14} /> {t.viewPhoto}
-                  </span>
-                </div>
-
-                {/* Warm gradient overlay */}
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'linear-gradient(to top, rgba(74,52,38,0.3) 0%, rgba(74,52,38,0.06) 40%, transparent 70%)',
-                  }}
-                />
-              </button>
-
-              {/* Floating clickable card — left (Focus Area -> scrolls to Full Stack Flow) */}
+              {/* Floating Clickable Chip — Top Left (outside portrait edge) */}
               <button
                 type="button"
                 onClick={() => scrollTo('fullstack-flow')}
-                className="hidden sm:block text-left absolute -left-8 lg:-left-10 top-6 bg-glass border border-brown-200/80
-                           rounded-xl px-3.5 py-2.5 shadow-card float-card-left text-xs backdrop-blur-sm
-                           hover:border-brown-400 hover:bg-cream-50 transition-all cursor-pointer z-30"
+                className={`hidden sm:block absolute -left-8 top-8 z-30 bg-[#15110E]/90 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5 shadow-xl hover:border-sky-300/40 float-card-left cursor-pointer text-left transition-all duration-700 ${
+                  introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                }`}
+                style={{ transitionDelay: introReady ? '480ms' : '0ms' }}
               >
-                <div className="text-brown-400 font-semibold text-[10px] font-mono mb-0.5">
+                <div className="text-sky-300/80 font-semibold text-[10px] font-mono tracking-wider mb-0.5">
                   {t.cardFocusLabel}
                 </div>
-                <div className="text-brown-800 text-xs font-semibold">{t.cardFocusValue}</div>
+                <div className="text-cream-50 text-xs font-semibold">{t.cardFocusValue}</div>
               </button>
 
-              {/* Floating clickable card — right (University -> scrolls to Experience) */}
+              {/* Floating Clickable Chip — Bottom Right (outside portrait edge) */}
               <button
                 type="button"
                 onClick={() => scrollTo('experience')}
-                className="hidden sm:block text-left absolute -right-4 lg:-right-8 top-1/3 bg-glass border border-brown-200/80
-                           rounded-xl px-3.5 py-2.5 shadow-card float-card-right text-xs backdrop-blur-sm
-                           hover:border-brown-400 hover:bg-cream-50 transition-all cursor-pointer z-30"
+                className={`hidden sm:block absolute -right-5 bottom-12 z-30 bg-[#15110E]/90 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5 shadow-xl hover:border-brown-300/50 float-card-right cursor-pointer text-left transition-all duration-700 ${
+                  introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+                }`}
+                style={{ transitionDelay: introReady ? '560ms' : '0ms' }}
               >
-                <div className="text-brown-400 font-semibold text-[10px] font-mono mb-0.5">
+                <div className="text-brown-200/80 font-semibold text-[10px] font-mono tracking-wider mb-0.5">
                   {t.cardStudyLabel}
                 </div>
-                <div className="text-brown-800 text-xs font-semibold">{t.cardStudyValue}</div>
+                <div className="text-cream-50 text-xs font-semibold">{t.cardStudyValue}</div>
               </button>
 
-              {/* Floating realistic tech icons pill bar + Mini Code Snippet Card */}
-              <div className="mt-5 w-full max-w-[320px] bg-brown-800 text-cream-100 rounded-2xl border border-brown-700 shadow-card p-3.5 relative z-30">
-                <div className="flex items-center justify-between pb-2 mb-2.5 border-b border-brown-700/80">
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-400/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400/80" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-green-400/80" />
-                  </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-mono text-brown-200">
-                    <Terminal size={11} />
-                    {t.terminalTitle}
-                  </span>
-                </div>
+              {/* 3D Tilted Luminous Portrait Frame */}
+              <div
+                className={`p-[1px] rounded-2xl bg-gradient-to-br from-sky-400/45 via-white/15 to-brown-300/40 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.92),0_0_55px_-18px_rgba(56,189,248,0.28)] ${
+                  introReady ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-6'
+                }`}
+                style={{
+                  transform: canTilt
+                    ? `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`
+                    : undefined,
+                  transition:
+                    tilt.rotateX === 0 && tilt.rotateY === 0
+                      ? 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1), opacity 800ms ease-out 180ms'
+                      : 'transform 90ms ease-out, opacity 800ms ease-out 180ms',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setShowProfileModal(true)}
+                  title={t.clickPhotoTitle}
+                  aria-label={t.clickPhotoTitle}
+                  className="relative block w-full aspect-[9/14] max-h-[64vh] rounded-[15px] overflow-hidden bg-[#0A0D12] cursor-pointer group/profile text-left focus-visible:ring-2 focus-visible:ring-sky-300"
+                >
+                  <img
+                    src="/profile.jpg"
+                    alt="Arief Dwi Firmansyah — Informatics Engineering"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover/profile:scale-[1.03]"
+                  />
 
-                <div className="font-mono text-[11px] leading-relaxed space-y-1 text-cream-200">
-                  <div>
-                    <span className="text-brown-300">const</span>{' '}
-                    <span className="text-amber-200">developer</span> = &#123;
-                  </div>
-                  <div className="pl-3">
-                    <span className="text-brown-300">role:</span>{' '}
-                    <span className="text-emerald-300">&quot;{t.terminalLines.role}&quot;</span>,
-                  </div>
-                  <div className="pl-3">
-                    <span className="text-brown-300">stack:</span>{' '}
-                    <span className="text-amber-200">
-                      [{t.terminalLines.focus.map((f) => `"${f}"`).join(', ')}]
+                  {/* Soft inner cinematic edge vignette */}
+                  <div className="pointer-events-none absolute inset-0 shadow-[inset_0_0_40px_rgba(14,11,9,0.78)]" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0E0B09]/85 via-[#0E0B09]/25 to-transparent" />
+
+                  {/* Dynamic cursor spotlight sheen */}
+                  {canTilt && (
+                    <div
+                      className="pointer-events-none absolute inset-0 opacity-0 group-hover/profile:opacity-100 transition-opacity duration-300"
+                      style={{
+                        background: `radial-gradient(circle 220px at ${spotlight.x}% ${spotlight.y}%, rgba(186,230,253,0.18), transparent 70%)`,
+                      }}
+                    />
+                  )}
+
+                  {/* Bottom HUD bar */}
+                  <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 pointer-events-none">
+                    <span className="px-2.5 py-1 rounded-lg bg-[#0E0B09]/75 backdrop-blur-md border border-white/10 text-[10px] font-mono tracking-wider text-cream-100/90 uppercase">
+                      INFORMATICS ENGINEERING
+                    </span>
+                    <span className="p-1.5 rounded-lg bg-[#0E0B09]/75 backdrop-blur-md border border-white/15 text-cream-100 group-hover/profile:bg-cream-50 group-hover/profile:text-brown-900 transition-colors">
+                      <ZoomIn size={13} aria-hidden="true" />
                     </span>
                   </div>
-                  <div>&#125;</div>
-                </div>
-
-                {/* Clickable realistic tech icons row inside workspace */}
-                <div className="mt-3 pt-2.5 border-t border-brown-700/80 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    {HERO_TECH_ORBIT.map((id) => {
-                      const tech = TECH_REGISTRY[id]
-                      if (!tech) return null
-                      const { Icon, name, color } = tech
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          onClick={() => scrollTo('tech-stack')}
-                          title={name}
-                          aria-label={name}
-                          className="p-1.5 rounded-lg bg-brown-700/70 hover:bg-brown-600 transition-transform hover:-translate-y-0.5 cursor-pointer"
-                        >
-                          <Icon size={15} style={{ color }} aria-hidden="true" />
-                        </button>
-                      )
-                    })}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo('tech-stack')}
-                    className="text-[10px] font-mono text-brown-200 hover:text-cream-50 underline underline-offset-2 cursor-pointer"
-                  >
-                    +15 stack
-                  </button>
-                </div>
+                </button>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Scroll indicator */}
-        <div className="flex justify-center mt-12 lg:mt-16">
-          <button
-            type="button"
-            onClick={() => scrollTo('about')}
-            className="flex flex-col items-center gap-2 text-brown-400 hover:text-brown-600 transition-colors group cursor-pointer"
-            aria-label={t.scroll}
-            style={{ animation: 'fadeIn 1s ease-out 1s both' }}
-          >
-            <span className="text-xs font-mono uppercase tracking-widest">{t.scroll}</span>
-            <ArrowDown size={16} className="animate-bounce" />
-          </button>
+      {/* ── TILTED MARQUEE RIBBON DIVIDER ── */}
+      <div className="relative mt-8 sm:mt-12 pt-4 pb-6 overflow-hidden">
+        <div className="relative z-10 marquee-track bg-[#1B1410] text-cream-100 py-3.5 sm:py-4 -rotate-[1.2deg] scale-[1.03] border-y border-brown-400/35 shadow-2xl">
+          <div className="animate-marquee font-serif italic text-lg sm:text-2xl tracking-wide">
+            <span className="whitespace-nowrap px-4">{marqueeText}</span>
+            <span className="whitespace-nowrap px-4" aria-hidden="true">
+              {marqueeText}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -448,27 +495,27 @@ export default function Hero() {
           onClick={() => setShowProfileModal(false)}
         >
           <div
-            className="relative bg-cream-50 border border-brown-200 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden my-auto"
+            className="relative bg-[#16110E] border border-white/15 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between p-4 border-b border-brown-100 bg-cream-100">
-              <h3 className="text-brown-800 font-bold font-display text-base">
+            <div className="flex items-center justify-between p-4 border-b border-white/10 bg-[#1B1410]">
+              <h3 className="text-cream-50 font-bold font-display text-base">
                 Arief Dwi Firmansyah
               </h3>
               <button
                 type="button"
                 onClick={() => setShowProfileModal(false)}
-                className="p-1.5 rounded-lg text-brown-500 hover:bg-brown-200 transition-colors"
+                className="p-1.5 rounded-lg text-cream-200/75 hover:bg-white/10 hover:text-cream-50 transition-colors cursor-pointer"
                 aria-label={t.close}
               >
                 <X size={18} />
               </button>
             </div>
-            <div className="p-4 flex items-center justify-center bg-cream-200">
+            <div className="p-4 flex items-center justify-center bg-[#0E0B09]">
               <img
                 src="/profile.jpg"
-                alt="Arief Dwi Firmansyah"
-                className="w-full max-h-[70vh] object-cover rounded-xl shadow-lg border border-brown-300"
+                alt="Arief Dwi Firmansyah — Informatics Engineering"
+                className="w-auto max-w-full max-h-[82vh] object-contain rounded-lg shadow-lg border border-white/10"
               />
             </div>
           </div>

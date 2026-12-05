@@ -4,15 +4,15 @@
 
 @layer base {
   :root {
-    --color-bg:        #F7F1E8;
-    --color-bg-deep:   #EEE4D3;
-    --color-surface:   #FFFDFC;
-    --color-border:    rgba(155, 118, 83, 0.15);
-    --color-brown:     #9B7653;
+    --color-bg:        #0E0B09;
+    --color-bg-deep:   #130F0C;
+    --color-surface:   #15110E;
+    --color-border:    rgba(255, 253, 252, 0.1);
+    --color-brown:     #C9A98A;
     --color-brown-deep:#4A3426;
     --color-cream:     #F7F1E8;
-    --color-text:      #241B16;
-    --color-text-muted:#7A5C3E;
+    --color-text:      #FFFDFC;
+    --color-text-muted:rgba(238, 228, 211, 0.7);
   }
 
   * {
@@ -27,8 +27,8 @@
   }
 
   body {
-    background-color: #F7F1E8;
-    color: #241B16;
+    background-color: #0E0B09;
+    color: #FFFDFC;
     font-family: 'Inter', system-ui, sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
@@ -37,12 +37,12 @@
   }
 
   ::selection {
-    background-color: rgba(155, 118, 83, 0.25);
-    color: #241B16;
+    background-color: rgba(56, 189, 248, 0.28);
+    color: #FFFDFC;
   }
 
   :focus-visible {
-    outline: 2px solid #9B7653;
+    outline: 2px solid #C9A98A;
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -52,46 +52,46 @@
     width: 5px;
   }
   ::-webkit-scrollbar-track {
-    background: #EEE4D3;
+    background: #14100D;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(155, 118, 83, 0.4);
+    background: rgba(201, 169, 138, 0.35);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(155, 118, 83, 0.7);
+    background: rgba(201, 169, 138, 0.65);
   }
 }
 
 @layer utilities {
   .text-gradient-brown {
-    @apply bg-gradient-to-r from-brown-400 to-brown-200 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-cream-50 via-brown-200 to-sky-300 bg-clip-text text-transparent;
   }
 
   .text-gradient-warm {
-    @apply bg-gradient-to-r from-brown-600 via-brown-400 to-brown-200 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-brown-200 via-cream-50 to-sky-300 bg-clip-text text-transparent;
   }
 
-  /* Glass morphism — warm tinted */
+  /* Glass morphism — dark cinematic tinted */
   .bg-glass {
-    background: rgba(255, 253, 252, 0.72);
+    background: rgba(255, 253, 252, 0.035);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(155, 118, 83, 0.14);
+    border: 1px solid rgba(255, 253, 252, 0.1);
   }
 
   .bg-glass-dark {
-    background: rgba(247, 241, 232, 0.88);
+    background: rgba(18, 14, 12, 0.86);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(155, 118, 83, 0.12);
+    border: 1px solid rgba(255, 253, 252, 0.1);
   }
 
   .bg-glass-deep {
-    background: rgba(74, 52, 38, 0.06);
+    background: rgba(255, 253, 252, 0.05);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(155, 118, 83, 0.12);
+    border: 1px solid rgba(255, 253, 252, 0.1);
   }
 
   .hover-glow:hover {
@@ -142,69 +142,69 @@
 }
 
 @layer components {
-  /* ── Primary button: deep brown fill ── */
+  /* ── Primary button: bright cream fill on dark ── */
   .btn-primary {
     @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
-           bg-brown-600 text-cream-50 border border-brown-500
-           hover:bg-brown-500 hover:border-brown-400
+           bg-cream-50 text-brown-900 border border-cream-50
+           hover:bg-brown-200 hover:border-brown-200
            transition-all duration-300 ease-out
-           shadow-sm hover:shadow-glow-brown;
+           shadow-lg shadow-black/30;
   }
 
-  /* ── Secondary button: outlined ── */
+  /* ── Secondary button: dark frosted outline ── */
   .btn-secondary {
     @apply inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm
-           bg-transparent text-brown-600 border border-brown-300
-           hover:border-brown-400 hover:bg-brown-400/10
+           bg-white/[0.06] text-cream-50 border border-white/15
+           hover:bg-white/[0.13] hover:border-cream-200/40
            transition-all duration-300 ease-out;
   }
 
   /* ── Ghost button ── */
   .btn-ghost {
     @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm
-           text-brown-400 hover:text-brown-600 hover:bg-brown-200/40
+           text-cream-200/75 hover:text-cream-50 hover:bg-white/[0.08]
            transition-all duration-200;
   }
 
   /* ── Skill card ── */
   .skill-card {
-    @apply relative p-5 rounded-2xl bg-glass border border-brown-200/60
-           hover:border-brown-300 hover:bg-cream-50/80
+    @apply relative p-5 rounded-2xl bg-white/[0.035] backdrop-blur-md border border-white/10
+           hover:border-brown-200/35 hover:bg-white/[0.06]
            transition-all duration-300 cursor-default
-           shadow-sm hover:shadow-card-hover;
+           shadow-lg shadow-black/20;
   }
 
   /* ── Project card ── */
   .project-card {
-    @apply relative rounded-2xl overflow-hidden bg-cream-50
-           border border-brown-200/60
-           hover:border-brown-300
+    @apply relative rounded-2xl overflow-hidden bg-[#15110E]
+           border border-white/10
+           hover:border-brown-200/35
            transition-all duration-500
-           shadow-sm;
+           shadow-xl shadow-black/30;
   }
 
   /* ── Section label pill ── */
   .section-label {
-    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium
-           text-brown-500 bg-brown-200/60 border border-brown-200 mb-4;
+    @apply inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono font-medium
+           text-sky-300/90 bg-white/[0.05] border border-white/10 mb-4;
   }
 
   /* ── Section title ── */
   .section-title {
-    @apply text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-brown-800 leading-tight;
+    @apply text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-cream-50 leading-tight;
   }
 
   /* ── Section subtitle ── */
   .section-subtitle {
-    @apply text-brown-500 text-base sm:text-lg max-w-2xl;
+    @apply text-cream-200/70 text-base sm:text-lg max-w-2xl;
   }
 
   /* ── Tech icon card ── */
   .tech-card {
     @apply flex flex-col items-center gap-3 p-4 rounded-2xl
-           bg-cream-50 border border-brown-200/60
-           hover:border-brown-300 hover:bg-cream-100
-           hover:shadow-card-hover hover:-translate-y-1
+           bg-white/[0.04] border border-white/10
+           hover:border-sky-300/35 hover:bg-white/[0.08]
+           hover:shadow-lg hover:shadow-black/30 hover:-translate-y-1
            transition-all duration-300 cursor-default;
   }
 
@@ -249,6 +249,10 @@
     transform: none;
     transition: none;
   }
+
+  .animate-marquee {
+    animation: none !important;
+  }
 }
 
 /* ── Warm grid background pattern ── */
@@ -256,6 +260,14 @@
   background-image:
     linear-gradient(rgba(155, 118, 83, 0.07) 1px, transparent 1px),
     linear-gradient(90deg, rgba(155, 118, 83, 0.07) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ── Dark cinematic architectural grid ── */
+.grid-bg-dark {
+  background-image:
+    linear-gradient(rgba(255, 253, 252, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 253, 252, 0.035) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -275,8 +287,8 @@
 
 /* ── Certificate modal overlay ── */
 .cert-modal-overlay {
-  background: rgba(36, 27, 22, 0.75);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 6, 5, 0.84);
+  backdrop-filter: blur(10px);
 }
 
 /* ── Hero profile image glow ring ── */
@@ -355,4 +367,26 @@
 }
 .link-underline:hover::after {
   width: 100%;
+}
+
+/* ── Editorial marquee ribbon & ghost stroke typography ── */
+@keyframes marquee {
+  0%   { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.editorial-text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(247, 241, 232, 0.34);
 }

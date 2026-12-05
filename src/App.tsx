@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { LanguageProvider } from './context/LanguageContext'
+import IntroLoader from './components/IntroLoader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -11,6 +12,9 @@ import Footer from './components/Footer'
 import ScrollProgress from './components/ScrollProgress'
 
 function App() {
+  const [introDone, setIntroDone] = useState(false)
+  const [heroRevealed, setHeroRevealed] = useState(false)
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -31,11 +35,17 @@ function App() {
 
   return (
     <LanguageProvider>
-      <div className="min-h-screen bg-cream-100 noise-overlay">
+      {!introDone && (
+        <IntroLoader
+          onRevealStart={() => setHeroRevealed(true)}
+          onComplete={() => setIntroDone(true)}
+        />
+      )}
+      <div className="min-h-screen bg-[#0E0B09] text-cream-50 noise-overlay">
         <ScrollProgress />
         <Navbar />
         <main>
-          <Hero />
+          <Hero introReady={heroRevealed} />
           <About />
           <Experience />
           <Projects />

@@ -83,6 +83,29 @@ export const translations = {
         focus: ['Frontend', 'Backend', 'Database', 'Mobile'],
         status: 'Membangun solusi nyata',
       },
+      skipIntro: 'Lewati',
+      introBadgeTop: 'FS',
+      introBadgeBottom: '2026',
+      introHeading: 'PERKENALAN',
+      introBlurb:
+        'Mahasiswa Teknik Informatika — membangun aplikasi web & mobile modern dari frontend hingga backend.',
+      locationLine: 'Nganjuk, Indonesia',
+      campusLine: 'Politeknik Negeri Jember — TI',
+      eyebrow: 'Full Stack Developer',
+      currentFocusTitle: 'Fokus Saat Ini !!',
+      currentFocusText:
+        'Mengembangkan sistem web (React, PHP/Laravel) dan aplikasi mobile Flutter dengan arsitektur bersih dan basis data terstruktur.',
+      principleTitle: 'Prinsip Kerja:',
+      principleQuote:
+        'Mimpi besar, bangun kode lebih besar — setiap sistem dimulai dari satu solusi nyata.',
+      marqueeItems: [
+        'Arief Dwi Firmansyah',
+        'Full Stack Developer',
+        'Teknik Informatika',
+        'Frontend & Backend',
+        'Flutter & Web',
+        'Politeknik Negeri Jember',
+      ],
     },
     stackFlow: {
       badge: 'Arsitektur Full Stack',
@@ -466,6 +489,29 @@ export const translations = {
         focus: ['Frontend', 'Backend', 'Database', 'Mobile'],
         status: 'Building real-world apps',
       },
+      skipIntro: 'Skip',
+      introBadgeTop: 'FS',
+      introBadgeBottom: '2026',
+      introHeading: 'INTRODUCTION',
+      introBlurb:
+        'Informatics Engineering student — building modern web & mobile apps from frontend to backend.',
+      locationLine: 'Nganjuk, Indonesia',
+      campusLine: 'Politeknik Negeri Jember — IT',
+      eyebrow: 'Full Stack Developer',
+      currentFocusTitle: 'Current Focus !!',
+      currentFocusText:
+        'Building full-stack web systems (React, PHP/Laravel) and Flutter mobile applications with clean architecture and relational databases.',
+      principleTitle: 'The Principle Is:',
+      principleQuote:
+        'Dream big, code bigger — every great system starts with solving a real problem.',
+      marqueeItems: [
+        'Arief Dwi Firmansyah',
+        'Full Stack Developer',
+        'Informatics Engineering',
+        'Frontend & Backend',
+        'Flutter & Web',
+        'Politeknik Negeri Jember',
+      ],
     },
     stackFlow: {
       badge: 'Full Stack Architecture',
