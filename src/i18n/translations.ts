@@ -155,7 +155,7 @@ export const translations = {
       bio: [
         'Saya Arief Dwi Firmansyah, mahasiswa Teknologi Informasi di Politeknik Negeri Jember (Kampus 3 Nganjuk) dan lulusan Teknik Komputer dan Jaringan dari SMK Negeri 1 Kasongan.',
         'Ketertarikan saya pada software development berangkat dari kebiasaan memecahkan masalah teknis secara langsung—mulai dari merancang antarmuka UI/UX yang nyaman digunakan, membangun aplikasi mobile dengan Flutter, hingga mengembangkan sistem web berbasis PHP, Laravel, dan database relasional.',
-        'Melalui pengalaman Praktik Kerja Lapangan sebagai Teknisi Komputer di PT Logos Mandiri Teknologi serta pengerjaan berbagai proyek aplikasi nyata seperti SENTRA, Pudingku Smart System, K Sixteen Cafe, dan SCAMGUARD, saya terbiasa menangani alur pengembangan aplikasi secara utuh.',
+        'Melalui pengalaman Praktik Kerja Lapangan sebagai Teknisi Komputer di PT Logos Mandiri Teknologi serta pengerjaan berbagai proyek aplikasi nyata seperti TIF Hub, SENTRA, Pudingku Smart System, K Sixteen Cafe, dan SCAMGUARD, saya terbiasa menangani alur pengembangan aplikasi secara utuh.',
         'Di luar aktivitas coding, saya aktif di divisi PSDM Akademik Informatics Community untuk mendukung workshop teknologi mahasiswa, serta menjaga keseimbangan lewat kegiatan mendaki gunung dan bermain sepak bola.',
       ],
       quickInfoTitle: 'Informasi Singkat',
@@ -297,6 +297,22 @@ export const translations = {
       moreOnGithub: 'Proyek lainnya tersedia di',
       items: [
         {
+          id: 'tif-hub',
+          title: 'TIF Hub',
+          subtitle: 'Platform Karya & Klaim Proyek Mahasiswa Teknik Informatika',
+          description:
+            'Platform web Jurusan Teknologi Informasi Politeknik Negeri Jember (PSDKU Nganjuk) untuk menjelajahi karya mahasiswa, menyaring proyek berdasarkan kategori, semester, atau teknologi, serta mengklaim proyek semester secara real-time dengan tiket digital.',
+          problemPurpose:
+            'Memusatkan katalog karya mahasiswa TIF dan mendigitalisasi proses klaim proyek semester (Project War Real-time) yang terintegrasi dengan akun kampus.',
+          role: 'Full Stack Web Developer (Perancangan antarmuka, fitur jelajah & klaim real-time, serta integrasi sistem)',
+          category: 'Aplikasi Web',
+          techIds: ['react', 'typescript', 'tailwindcss', 'laravel', 'mysql'],
+          status: 'completed',
+          image: '/project-tifhub.jpg',
+          isMobileApp: false,
+          accentBg: 'from-[#072B3A] via-[#0B3C4E] to-[#0A2230]',
+        },
+        {
           id: 'sentra',
           title: 'SENTRA',
           subtitle: 'Sistem Entitas Pelaporan dan Tanggap Respons Aksi',
@@ -305,6 +321,7 @@ export const translations = {
           problemPurpose:
             'Mempermudah masyarakat menyampaikan laporan pengaduan secara aman dan terstruktur agar tim DPPPA Nganjuk dapat menindaklanjuti lebih cepat.',
           role: 'Mobile & UI/UX Developer (Flutter, desain antarmuka, dan integrasi database)',
+          demo: 'https://sentra.pbltifnganjuk.com/',
           category: 'Aplikasi Mobile',
           techIds: ['flutter', 'dart', 'figma', 'firebase'],
           status: 'completed',
@@ -353,6 +370,7 @@ export const translations = {
           problemPurpose:
             'Membantu pengguna awam mengenali tautan berbahaya sebelum diklik melalui analisis heuristik dan indikator risiko yang jelas.',
           role: 'Full Stack Web Developer (Antarmuka web, logika deteksi backend, & integrasi)',
+          demo: 'https://scamguard-akpol.vercel.app/#/',
           category: 'Keamanan Web',
           techIds: ['python', 'php', 'javascript', 'html5', 'css3'],
           status: 'completed',
@@ -561,7 +579,7 @@ export const translations = {
       bio: [
         "I'm Arief Dwi Firmansyah, an Information Technology student at Politeknik Negeri Jember (Campus 3 Nganjuk) and a Computer & Network Engineering graduate from SMK Negeri 1 Kasongan.",
         'My interest in software development grew out of solving practical technical problems—from designing intuitive UI/UX layouts and building Flutter mobile apps to developing full-stack web systems with PHP, Laravel, and relational databases.',
-        'Through my hands-on internship as a Computer Technician at PT Logos Mandiri Teknologi and real project work such as SENTRA, Pudingku Smart System, K Sixteen Cafe, and SCAMGUARD, I have grown comfortable handling the full application lifecycle.',
+        'Through my hands-on internship as a Computer Technician at PT Logos Mandiri Teknologi and real project work such as TIF Hub, SENTRA, Pudingku Smart System, K Sixteen Cafe, and SCAMGUARD, I have grown comfortable handling the full application lifecycle.',
         'Outside of writing code, I contribute to the Academic Human Resource Development division at the Informatics Community to support student tech workshops, and recharge through mountain hiking and football.',
       ],
       quickInfoTitle: 'Quick Info',
@@ -703,6 +721,22 @@ export const translations = {
       moreOnGithub: 'More projects available on',
       items: [
         {
+          id: 'tif-hub',
+          title: 'TIF Hub',
+          subtitle: 'Informatics Engineering Student Showcase & Project Claim Platform',
+          description:
+            'A web platform for Information Technology students at Politeknik Negeri Jember (PSDKU Nganjuk) to explore student projects by category, semester, or tech stack and claim semester projects in real time with digital claim tickets.',
+          problemPurpose:
+            'Centralizes student portfolio showcases and digitizes semester project allocation (Real-time Project War) integrated with official campus accounts.',
+          role: 'Full Stack Web Developer (UI/UX design, project discovery & real-time claim flow, & backend integration)',
+          category: 'Web Application',
+          techIds: ['react', 'typescript', 'tailwindcss', 'laravel', 'mysql'],
+          status: 'completed',
+          image: '/project-tifhub.jpg',
+          isMobileApp: false,
+          accentBg: 'from-[#072B3A] via-[#0B3C4E] to-[#0A2230]',
+        },
+        {
           id: 'sentra',
           title: 'SENTRA',
           subtitle: 'Public Reporting & Rapid Response System',
@@ -711,6 +745,7 @@ export const translations = {
           problemPurpose:
             'Provides the public with an accessible, structured reporting channel so DPPPA Nganjuk officers can respond to cases quickly.',
           role: 'Mobile & UI/UX Developer (Flutter app development, UI design, & database integration)',
+          demo: 'https://sentra.pbltifnganjuk.com/',
           category: 'Mobile Application',
           techIds: ['flutter', 'dart', 'figma', 'firebase'],
           status: 'completed',
@@ -759,6 +794,7 @@ export const translations = {
           problemPurpose:
             'Helps everyday users evaluate unfamiliar links before clicking by surfacing clear heuristic risk signals.',
           role: 'Full Stack Web Developer (Web interface, backend detection logic, & integration)',
+          demo: 'https://scamguard-akpol.vercel.app/#/',
           category: 'Web Security',
           techIds: ['python', 'php', 'javascript', 'html5', 'css3'],
           status: 'completed',
