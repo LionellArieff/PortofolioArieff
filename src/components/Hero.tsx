@@ -50,12 +50,56 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
   const [spotlight, setSpotlight] = useState({ x: 50, y: 35 })
   const [canTilt, setCanTilt] = useState(false)
   const cardWrapperRef = useRef<HTMLDivElement>(null)
+  const heroSectionRef = useRef<HTMLElement>(null)
+  const watermarkRef = useRef<HTMLDivElement>(null)
+  const leftColRef = useRef<HTMLDivElement>(null)
+  const rightColRef = useRef<HTMLDivElement>(null)
 
   // Detect desktop fine-pointer without reduced-motion preference
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const isCoarse = window.matchMedia('(pointer: coarse)').matches
     setCanTilt(!prefersReduced && !isCoarse)
+  }, [])
+
+  // Lightweight passive scroll-linked depth parallax
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReduced) return
+
+    let rafId: number | null = null
+
+    const updateParallax = () => {
+      rafId = null
+      const section = heroSectionRef.current
+      if (!section) return
+
+      const rect = section.getBoundingClientRect()
+      const scrolled = Math.max(0, -rect.top)
+      const ratio = Math.min(scrolled / Math.max(rect.height, 1), 1)
+
+      if (watermarkRef.current) {
+        watermarkRef.current.style.transform = `translate3d(-50%, calc(-50% + ${ratio * 90}px), 0) scale(${1 + ratio * 0.08})`
+      }
+      if (leftColRef.current) {
+        leftColRef.current.style.transform = `translate3d(0, ${-ratio * 28}px, 0)`
+      }
+      if (rightColRef.current) {
+        rightColRef.current.style.transform = `translate3d(0, ${ratio * 34}px, 0)`
+      }
+    }
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateParallax)
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      if (rafId !== null) window.cancelAnimationFrame(rafId)
+    }
   }, [])
 
   // Reset typewriter smoothly when language changes
@@ -119,7 +163,8 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
   return (
     <section
       id="home"
-      className="relative bg-[#0E0B09] text-cream-50 overflow-hidden pt-20 md:pt-24"
+      ref={heroSectionRef}
+      className="relative bg-[#0E0B09] text-cream-50 overflow-hidden pt-24 md:pt-28"
     >
       {/* Subtle dark architectural grid */}
       <div className="absolute inset-0 grid-bg-dark opacity-90 pointer-events-none" />
@@ -140,8 +185,9 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
 
       {/* Ultra-subtle editorial background watermark */}
       <div
+        ref={watermarkRef}
         aria-hidden="true"
-        className="font-serif uppercase text-white/[0.025] text-[22vw] select-none pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 leading-none whitespace-nowrap"
+        className="font-serif uppercase text-white/[0.025] text-[22vw] select-none pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 leading-none whitespace-nowrap will-change-transform"
       >
         ARIEFF
       </div>
@@ -193,7 +239,7 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
         {/* 12-Column Asymmetric Split */}
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
           {/* ── LEFT COLUMN (7 cols): Identity, Tech Strip, CTAs ── */}
-          <div className="lg:col-span-7 order-2 lg:order-1 relative z-20">
+          <div ref={leftColRef} className="lg:col-span-7 order-2 lg:order-1 relative z-20 will-change-transform">
             {/* Eyebrow badge */}
             <div
               className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-sky-300 font-mono text-xs tracking-widest uppercase mb-5 transition-all duration-700 ease-out ${
@@ -381,7 +427,7 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
           </div>
 
           {/* ── RIGHT COLUMN (5 cols): Interactive 3D Spotlight Portrait ── */}
-          <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end relative z-20">
+          <div ref={rightColRef} className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end relative z-20 will-change-transform">
             <div
               ref={cardWrapperRef}
               onMouseMove={handleCardMouseMove}
