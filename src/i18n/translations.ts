@@ -300,7 +300,6 @@ export const translations = {
       stackSub: 'Frontend hingga Backend',
       openHint: 'Klik untuk membuka',
     },
-    kineticBanner: ['PORTOFOLIO', 'FULL STACK', 'ARIEFF'],
     projects: {
       label: '03. Proyek',
       title: 'Karya &',
@@ -745,7 +744,6 @@ export const translations = {
       stackSub: 'Frontend to Backend',
       openHint: 'Click to explore',
     },
-    kineticBanner: ['PORTFOLIO', 'FULL STACK', 'ARIEFF'],
     projects: {
       label: '03. Projects',
       title: 'Featured',
