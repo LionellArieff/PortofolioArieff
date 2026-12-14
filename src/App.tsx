@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { LanguageProvider } from './context/LanguageContext'
 import IntroLoader from './components/IntroLoader'
+import TopographicBg from './components/TopographicBg'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Experience from './components/Experience'
+import GlassFolders from './components/GlassFolders'
+import ScrollKineticBanner from './components/ScrollKineticBanner'
 import Projects from './components/Projects'
 import Certificates from './components/Certificates'
 import Contact from './components/Contact'
@@ -41,18 +44,23 @@ function App() {
           onComplete={() => setIntroDone(true)}
         />
       )}
-      <div className="min-h-screen bg-[#0E0B09] text-cream-50 noise-overlay">
+      <div className="relative min-h-screen bg-[#0E0B09] text-cream-50 noise-overlay">
+        <TopographicBg />
         <ScrollProgress />
         <Navbar />
-        <main>
+        <main className="relative z-10">
           <Hero introReady={heroRevealed} />
           <About />
           <Experience />
+          <GlassFolders />
+          <ScrollKineticBanner />
           <Projects />
           <Certificates />
           <Contact />
         </main>
-        <Footer />
+        <div className="relative z-10">
+          <Footer />
+        </div>
       </div>
     </LanguageProvider>
   )
