@@ -79,7 +79,7 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
       const ratio = Math.min(scrolled / Math.max(rect.height, 1), 1)
 
       if (watermarkRef.current) {
-        watermarkRef.current.style.transform = `translate3d(-50%, calc(-50% + ${ratio * 90}px), 0) scale(${1 + ratio * 0.08})`
+        watermarkRef.current.style.transform = `translate3d(0, calc(-50% + ${ratio * 75}px), 0) scale(${1 + ratio * 0.05})`
       }
       if (leftColRef.current) {
         leftColRef.current.style.transform = `translate3d(0, ${-ratio * 28}px, 0)`
@@ -164,7 +164,7 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
     <section
       id="home"
       ref={heroSectionRef}
-      className="relative bg-[#0E0B09] text-cream-50 overflow-hidden pt-24 md:pt-28"
+      className="relative bg-[#0E0B09] text-cream-50 overflow-hidden pt-28 md:pt-32"
     >
       {/* Subtle dark architectural grid */}
       <div className="absolute inset-0 grid-bg-dark opacity-90 pointer-events-none" />
@@ -187,7 +187,7 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
       <div
         ref={watermarkRef}
         aria-hidden="true"
-        className="font-serif uppercase text-cream-100/[0.09] [-webkit-text-stroke:1px_rgba(201,169,138,0.18)] drop-shadow-[0_0_36px_rgba(201,169,138,0.14)] text-[22vw] select-none pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 leading-none whitespace-nowrap will-change-transform"
+        className="font-serif uppercase text-cream-100/[0.09] [-webkit-text-stroke:1px_rgba(201,169,138,0.18)] drop-shadow-[0_0_36px_rgba(201,169,138,0.14)] text-[15vw] sm:text-[12vw] lg:text-[10.5vw] xl:text-[148px] select-none pointer-events-none absolute top-[54%] left-[4%] sm:left-[6%] -translate-y-1/2 leading-none whitespace-nowrap will-change-transform"
       >
         ARIEFF
       </div>
@@ -434,21 +434,6 @@ export default function Hero({ introReady = true }: { introReady?: boolean }) {
               onMouseLeave={handleCardMouseLeave}
               className="[perspective:1000px] relative w-full max-w-[310px] sm:max-w-[355px] lg:max-w-[385px]"
             >
-              {/* Floating Clickable Chip — Top Left (outside portrait edge) */}
-              <button
-                type="button"
-                onClick={() => scrollTo('fullstack-flow')}
-                className={`hidden sm:block absolute -left-8 top-8 z-30 bg-[#15110E]/90 backdrop-blur-md border border-white/15 rounded-xl px-3.5 py-2.5 shadow-xl hover:border-sky-300/40 float-card-left cursor-pointer text-left transition-all duration-700 ${
-                  introReady ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-                }`}
-                style={{ transitionDelay: introReady ? '480ms' : '0ms' }}
-              >
-                <div className="text-sky-300/80 font-semibold text-[10px] font-mono tracking-wider mb-0.5">
-                  {t.cardFocusLabel}
-                </div>
-                <div className="text-cream-50 text-xs font-semibold">{t.cardFocusValue}</div>
-              </button>
-
               {/* 3D Tilted Luminous Portrait Frame */}
               <div
                 className={`p-[1px] rounded-2xl bg-gradient-to-br from-sky-400/45 via-white/15 to-brown-300/40 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.92),0_0_55px_-18px_rgba(56,189,248,0.28)] ${
