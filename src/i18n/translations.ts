@@ -18,6 +18,8 @@ export type ProjectData = {
 }
 
 export type ExperienceData = {
+  category: 'education' | 'experience'
+  logo?: string
   period: string
   role: string
   org: string
@@ -168,6 +170,9 @@ export const translations = {
       ],
       interestsLabel: 'Minat',
       interests: ['Mendaki Gunung', 'Sepak Bola', 'Open Source', 'Desain Digital'],
+      spotlightGreeting: 'Halo, saya',
+      spotlightHint: 'Arahkan kursor / ketuk foto untuk melihat sisi lain',
+      viewProjects: 'Lihat Proyek',
       skillsTitle: 'Keahlian & Bidang Kerja',
       skillsSubtitle: 'Fondasi teknis yang saya terapkan dalam pengembangan aplikasi',
       skills: [
@@ -217,9 +222,13 @@ export const translations = {
       titleHighlight: 'Saya',
       subtitle:
         'Riwayat pendidikan, pengalaman praktik lapangan, dan keterlibatan organisasi yang membentuk kemampuan teknis saya.',
+      educationTitle: 'Pendidikan',
+      experienceTitle: 'Pengalaman',
       moreComing: 'Terus belajar dan mengembangkan karya berikutnya...',
       items: [
         {
+          category: 'education',
+          logo: '/logo-polije.png',
           period: '2025 — Sekarang',
           role: 'Mahasiswa Teknologi Informasi (PSDKU Nganjuk)',
           org: 'Politeknik Negeri Jember',
@@ -234,6 +243,7 @@ export const translations = {
           tags: ['Teknologi Informasi', 'Full Stack', 'UI/UX Design', 'Manajemen Sistem'],
         },
         {
+          category: 'experience',
           period: '2025 — Sekarang',
           role: 'Staff — PSDM Akademik',
           org: 'Informatics Community',
@@ -248,6 +258,7 @@ export const translations = {
           tags: ['Kepemimpinan', 'Workshop Teknologi', 'Manajemen Acara', 'Komunitas'],
         },
         {
+          category: 'experience',
           period: 'Sep 2024 — Des 2024',
           role: 'Teknisi Komputer (Magang / PKL)',
           org: 'PT Logos Mandiri Teknologi (Logos Computer)',
@@ -263,6 +274,8 @@ export const translations = {
           tags: ['Hardware Troubleshooting', 'Servis Laptop', 'Windows OS', 'Predikat Kompeten'],
         },
         {
+          category: 'education',
+          logo: '/logo-smkn1-kasongan.jpg',
           period: '2022 — 2025',
           role: 'Teknik Komputer dan Jaringan (TKJ)',
           org: 'SMK Negeri 1 Kasongan',
@@ -278,6 +291,16 @@ export const translations = {
         },
       ] as ExperienceData[],
     },
+    folders: {
+      projectsLabel: 'Proyek',
+      projectsSub: 'Web & Mobile Apps',
+      certificatesLabel: 'Sertifikat',
+      certificatesSub: 'Kompetensi & Prestasi',
+      stackLabel: 'Teknologi',
+      stackSub: 'Frontend hingga Backend',
+      openHint: 'Klik untuk membuka',
+    },
+    kineticBanner: ['PORTOFOLIO', 'FULL STACK', 'ARIEFF'],
     projects: {
       label: '03. Proyek',
       title: 'Karya &',
@@ -592,6 +615,9 @@ export const translations = {
       ],
       interestsLabel: 'Interests',
       interests: ['Mountain Hiking', 'Football', 'Open Source', 'Digital Design'],
+      spotlightGreeting: "Hi, I'm",
+      spotlightHint: 'Hover or tap photo to reveal alternate look',
+      viewProjects: 'View Projects',
       skillsTitle: 'Skills & Capabilities',
       skillsSubtitle: 'Technical foundations I apply across web, mobile, and system projects',
       skills: [
@@ -641,9 +667,13 @@ export const translations = {
       titleHighlight: 'Journey',
       subtitle:
         'Academic background, hands-on technical internship, and campus involvement that shaped my engineering mindset.',
+      educationTitle: 'Education',
+      experienceTitle: 'Experience',
       moreComing: 'Continuously learning and building what comes next...',
       items: [
         {
+          category: 'education',
+          logo: '/logo-polije.png',
           period: '2025 — Present',
           role: 'Information Technology Student (PSDKU Nganjuk)',
           org: 'Politeknik Negeri Jember',
@@ -658,6 +688,7 @@ export const translations = {
           tags: ['Information Technology', 'Full Stack', 'UI/UX Design', 'System Management'],
         },
         {
+          category: 'experience',
           period: '2025 — Present',
           role: 'Staff — Academic HRD (PSDM Akademik)',
           org: 'Informatics Community',
@@ -672,6 +703,7 @@ export const translations = {
           tags: ['Leadership', 'Tech Workshops', 'Event Management', 'Community'],
         },
         {
+          category: 'experience',
           period: 'Sep 2024 — Dec 2024',
           role: 'Computer Technician (Internship / PKL)',
           org: 'PT Logos Mandiri Teknologi (Logos Computer)',
@@ -687,6 +719,8 @@ export const translations = {
           tags: ['Hardware Troubleshooting', 'Laptop Repair', 'Windows OS', 'Competent Rated'],
         },
         {
+          category: 'education',
+          logo: '/logo-smkn1-kasongan.jpg',
           period: '2022 — 2025',
           role: 'Computer & Network Engineering (TKJ)',
           org: 'SMK Negeri 1 Kasongan',
@@ -702,6 +736,16 @@ export const translations = {
         },
       ] as ExperienceData[],
     },
+    folders: {
+      projectsLabel: 'Projects',
+      projectsSub: 'Web & Mobile Apps',
+      certificatesLabel: 'Certificates',
+      certificatesSub: 'Competency & Awards',
+      stackLabel: 'Tech Stack',
+      stackSub: 'Frontend to Backend',
+      openHint: 'Click to explore',
+    },
+    kineticBanner: ['PORTFOLIO', 'FULL STACK', 'ARIEFF'],
     projects: {
       label: '03. Projects',
       title: 'Featured',
